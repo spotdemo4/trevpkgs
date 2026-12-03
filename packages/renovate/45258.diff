@@ -2804,20 +2804,18 @@ index d59d79b4c81..57adde4b4d2 100644
    }
  
 diff --git a/lib/modules/manager/nix/index.ts b/lib/modules/manager/nix/index.ts
-index 7b934aa347a..0ba1c8d4221 100644
+index fef1d6a1147..7cae67c4de1 100644
 --- a/lib/modules/manager/nix/index.ts
 +++ b/lib/modules/manager/nix/index.ts
-@@ -3,7 +3,9 @@ import { GitRefsDatasource } from '../../datasource/git-refs/index.ts';
+@@ -4,6 +4,7 @@
  export { updateArtifacts } from './artifacts.ts';
  export { extractPackageFile } from './extract.ts';
  export { getRangeStrategy } from './range.ts';
 +export { updateDependency } from './update.ts';
  
-+export const supportedDatasources = [GitRefsDatasource.id];
- export const supportsLockFileMaintenance = true;
- export const lockFileNames = ['flake.lock'];
- export const lockFileMaintenanceIsDelegatedToPackageManager = true;
-@@ -12,9 +14,7 @@ export const url = 'https://nix.dev';
+ export const lockFileMaintenanceSupport: LockFileMaintenanceSupport = {
+   fileNames: ['flake.lock'],
+@@ -14,7 +15,7 @@
  
  export const defaultConfig = {
    managerFilePatterns: ['/(^|/)flake\\.nix$/'],
@@ -2826,8 +2824,6 @@ index 7b934aa347a..0ba1c8d4221 100644
    commitMessageExtra: 'to {{newValue}}',
    enabled: false,
  };
--
--export const supportedDatasources = [GitRefsDatasource.id];
 diff --git a/lib/modules/manager/nix/integration.spec.ts b/lib/modules/manager/nix/integration.spec.ts
 new file mode 100644
 index 00000000000..686e044152d
