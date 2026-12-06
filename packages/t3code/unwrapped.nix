@@ -57,10 +57,6 @@ stdenv.mkDerivation (
     };
 
     postPatch = ''
-      substituteInPlace apps/web/vite.config.ts \
-        --replace-fail 'const host = explicitHost || "localhost";' \
-                       'const host = explicitHost || "127.0.0.1";'
-
       # On Linux the app registers its Wayland app id through a desktop entry it
       # writes itself, which docks match windows against. That entry only gets an
       # icon when Electron reports a packaged app, which a shared Electron never
