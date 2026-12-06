@@ -183,7 +183,9 @@ lib.extendMkDerivation {
       # against them. Each crate's files are touched without the crates nested in
       # it, and without the workspace's Cargo.toml, which clippy records as an
       # input of every member it lints, kept crates included. Stubbed crates are
-      # still rebuilt, as their sources are touched
+      # still rebuilt, as their sources are touched. Cargo records that file by
+      # its absolute path, so on Darwin, where each build runs in a different
+      # directory, clippy checks kept crates again anyway
       touchSources =
         let
           prefix = dir: if dir == "" then "" else "${dir}/";
