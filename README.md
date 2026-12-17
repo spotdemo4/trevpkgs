@@ -1105,3 +1105,7 @@ Every package in this repo is built and cached each update. To pull from the cac
   };
 }
 ```
+
+## Contributing
+
+see [CONTRIBUTING.md](CONTRIBUTING.md) for requirements and getting started
