@@ -741,6 +741,8 @@ Checks are enabled by default (`doCheck`), running `swift test` when the package
 
 On Linux, the dependencies are compiled in a separate derivation (`swiftpmArtifacts`) and its `.build` directory is restored before the build, so source changes and version bumps only rebuild the package's own targets. It builds a copy of the source with only the manifests (`Package.swift` and its `Package@swift-*.swift` variants, of the package and local packages) and module maps, and writes an empty stub for every target, so it only changes with the manifests and the pins. The check phase runs there too, against the stubs, so the dependencies of the tests are cached as well. It can't rely on other source files then, override it with `swiftpmArtifactsArgs.checkPhase` if it does. SwiftPM records absolute paths, so on Darwin, where every build runs in a different directory, and with `swiftpmDepsHash`, which reads nothing from `src` during evaluation, the dependencies are compiled with the package instead. Set `swiftpmArtifacts = null` to do that everywhere.
 
+The SwiftPM hook passes the include and library directories of every input to the compiler, so SwiftPM compiles the dependencies' C targets again when the artifacts and the package see different inputs with headers. The install check's inputs are added to the artifacts for that reason (without running the install check). Keep the others the same too: with `swiftpmArtifactsArgs.doCheck = true` and `doCheck = false`, the check inputs are only in the artifacts' environment, and a check built from the package (`src = package`) adds its own inputs.
+
 ```nix
 pkgs.mkSwiftPackage (finalAttrs: {
   pname = "swift-pkg";
