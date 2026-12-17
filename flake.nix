@@ -251,7 +251,6 @@
 
           # applies the overlays to check what callChecks resolves check files against
           callChecks = callChecks ./libs/callChecks { inherit self; };
-          denoCompile = ./libs/denoCompile;
           mkAppImage = ./libs/mkAppImage;
           mkApps = ./libs/mkApps;
           mkChecks = ./libs/mkChecks;

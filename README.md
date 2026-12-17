@@ -400,14 +400,6 @@ An alternative to [`ralismark/nix-appimage`](https://github.com/ralismark/nix-ap
 nix bundle --bundler github:spotdemo4/trevpkgs#appimage
 ```
 
-### deno-\<system\>
-
-Compiles a JavaScript package into a standalone binary for the given system with `deno compile`. Available for `x86_64-linux`, `aarch64-linux`, `x86_64-darwin`, `aarch64-darwin` and `x86_64-windows`
-
-```elm
-nix bundle --bundler github:spotdemo4/trevpkgs#deno-x86_64-linux
-```
-
 ## Libs
 
 ### mkFlake
@@ -855,18 +847,6 @@ Wraps a [gleam](https://gleam.run/) project into a single self-contained executa
 ```nix
 pkgs.mkGleamBurrito {
   src = self.packages.${system}.default;
-};
-```
-
-### denoCompile
-
-Compiles a JavaScript package into a standalone binary with `deno compile`. The entrypoint defaults to `main` in `package.json`, then `build/index.js`. Permissions can be denied with `allow-read`, `allow-write`, `allow-net`, `allow-env` and `allow-run`.
-
-```nix
-pkgs.denoCompile {
-  package = self.packages.${system}.default;
-  target = "aarch64-apple-darwin";
-  allow-run = false;
 };
 ```
 
