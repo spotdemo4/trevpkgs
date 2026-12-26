@@ -27,7 +27,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
         };
         aarch64-linux = fetchurl {
           url = "https://github.com/anomalyco/blood/releases/download/v${finalAttrs.version}/blood-${finalAttrs.version}-linux-arm64.tar.gz";
-          hash = "sha256-KkART/E3CX6jkQNR+IWXYnEq9WfV1Dh8z5LtFQcdpGg=";
+          hash = "sha256-2RYk4ArHVg0hOxe24ORL0UdxCXGhWk+9aYW/bvtQbX4=";
         };
         aarch64-darwin = fetchurl {
           url = "https://github.com/anomalyco/blood/releases/download/v${finalAttrs.version}/blood-${finalAttrs.version}-macos-arm64.tar.gz";
