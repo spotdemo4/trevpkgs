@@ -15,7 +15,7 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "blood";
-  version = "0.0.27";
+  version = "0.0.30";
 
   # the compiler is written in Blood, so building it from source needs a release binary anyway
   src =
@@ -23,7 +23,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       sources = {
         x86_64-linux = fetchurl {
           url = "https://github.com/anomalyco/blood/releases/download/v${finalAttrs.version}/blood-${finalAttrs.version}-linux-x86_64.tar.gz";
-          hash = "sha256-z47YQkt6a/KEJcNGS6n01MAFvQo8QkoU32Euzg4oh4o=";
+          hash = "sha256-Y0cJpd89zqC2kirW1IxCbP6SmH8UV8ShPmeKtJFc8as=";
         };
         aarch64-linux = fetchurl {
           url = "https://github.com/anomalyco/blood/releases/download/v${finalAttrs.version}/blood-${finalAttrs.version}-linux-arm64.tar.gz";
@@ -114,7 +114,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
       owner = "anomalyco";
       repo = "blood";
       tag = "v${finalAttrs.version}";
-      hash = "sha256-onDZC4SWZTPl+WukxfovIW8tPT4YfK7+IycLfOce7hY=";
+      hash = "sha256-mNEDNGkjpdnr6GSf2+1aE/WUVuHYuYtnAm8KtZ4uTrk=";
     };
 
     updateScript = nix-update-script {
