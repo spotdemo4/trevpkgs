@@ -17,12 +17,12 @@
 
 buildPythonPackage (final: {
   pname = "aioquic";
-  version = "1.10.0";
+  version = "1.11.0";
   pyproject = true;
 
   src = fetchPypi {
     inherit (final) pname version;
-    hash = "sha256-Opej5xZisQGtsh8chKx6JsAH6/0h4XPh7kOQwlCcVws=";
+    hash = "sha256-SnJZu9bpUaTulcQ/y6y6FSE5iRsoUwVM/WfTRMox+vs=";
   };
 
   build-system = [
