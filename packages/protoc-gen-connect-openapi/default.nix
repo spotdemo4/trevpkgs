@@ -55,7 +55,8 @@ buildGoModule (finalAttrs: {
     dontFixup = true;
 
     outputHashMode = "flat";
-    outputHash = "sha256-XOJVDVYR7UXB+dXRLzmOPVE8vGZLLMDHL2fWCbsotvQ=";
+    # the modules are pinned, but a new version of buf may write the image differently
+    outputHash = "sha256-h7LY1T+/NCZl4t9KG69OSigOhIEv23XsOciIEDNq04A=";
   };
 
   passthru.updateScript = nix-update-script {
